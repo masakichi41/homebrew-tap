@@ -1,8 +1,8 @@
 class EventkitCli < Formula
   desc "JSON-only CLI for Apple Reminders and Calendar, built for AI agents"
   homepage "https://github.com/masakichi41/eventkit-cli"
-  url "https://github.com/masakichi41/eventkit-cli/releases/download/v0.2.0/eventkit-cli-0.2.0.zip"
-  sha256 "badf2c5539145951b7c4e2c13279ea8d40cf8fce6b2d8175af24a15687676d9d"
+  url "https://github.com/masakichi41/eventkit-cli/releases/download/v0.3.0/eventkit-cli-0.3.0.zip"
+  sha256 "adb14ea09937fd2a19d6def29657418a3a59ffee09d8c97279fad6233ae92b05"
   license "MIT"
 
   depends_on macos: :ventura
@@ -13,17 +13,19 @@ class EventkitCli < Formula
   end
 
   def install
-    bin.install "eventkit"
+    prefix.install "eventkit.app"
+    bin.install_symlink prefix/"eventkit.app/Contents/MacOS/eventkit"
   end
 
   def caveats
     <<~S
-      eventkit needs Calendars / Reminders access. macOS grants it to the
-      app that launches eventkit (Terminal, iTerm2, Ghostty, ...), not to
-      eventkit itself. Run these once from that app to show the dialogs:
+      eventkit needs Calendars / Reminders access. macOS grants it to
+      eventkit itself, so once is enough for every terminal and agent.
+      Run these once from a terminal app to show the dialogs:
         eventkit calendar list
         eventkit reminder-list list
-      If denied, enable that app in System Settings > Privacy & Security.
+      If denied, enable eventkit in System Settings > Privacy & Security.
+      Any process that can run eventkit can then use that access.
 
       To register the agent skill (pick one per agent):
         Claude Code:
