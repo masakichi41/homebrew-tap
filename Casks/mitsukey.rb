@@ -1,6 +1,6 @@
 cask "mitsukey" do
-  version "0.9.1"
-  sha256 "aead4a7c6bf1be2bd734cf6c6920043632af1e67e4205e4d18bea622ca71c480"
+  version "0.9.2"
+  sha256 "642785d943c80a43a77a1f5565a339cea49fb5ea0695612a50c0949a587c853d"
 
   url "https://github.com/masakichi41/mitsukey/releases/download/v#{version}/Mitsukey-#{version}.zip"
   name "Mitsukey"
